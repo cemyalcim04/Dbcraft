@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DBCraft</title>
+<meta name="description" content="Website for DBCraft, a blocky voxel survival sandbox game for Mac and Windows. Shows screenshots of seas, villages, cherry woods and night, a short description of the game, and buttons to download the game for Mac or Windows. Looks like an indie game landing page with a big ocean picture and pixel-style title.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0d4f8b;--deep:#082f57;--grass:#5cbf3a;--sand:#f3e2b3;--bg:light-dark(#fbf6e8,#0a1f36);--ink:light-dark(#14263a,#eef4fa);--card:light-dark(#fff,#10304f);--mute:light-dark(#4b5d70,#a9bdd2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo{font-family:"Pixelify Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;background:linear-gradient(#5cbf3a 0 38%,#8a5a2b 38%);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+nav a{color:#fff;text-decoration:none;font-weight:700;margin-left:18px}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--sea);color:#fff;padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,76px);font-weight:700;letter-spacing:.5px}
+.hero p{font-size:19px;max-width:30em;color:#dbe9f6;margin:18px 0 26px}
+.shot{border:4px solid #fff;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;background:#000}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font:800 17px/1.2 Nunito,system-ui,sans-serif;border:0;border-radius:6px;padding:14px 20px;min-height:48px;cursor:pointer;background:var(--grass);color:#10260a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.btn small{display:block;font-weight:700;font-size:13px;opacity:.8}
+.btn.alt{background:var(--sand);color:#3b2a10}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #ffd447;outline-offset:3px}
+
+#s{min-height:1.6em;margin:12px 0 0;font-weight:700;color:#ffe27a}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:#bcd4ea}
+.facts b{color:#fff}
+section{padding:64px 0}
+h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:12px}
+.lead{color:var(--mute);max-width:42em;margin:0 0 30px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}@media(max-width:800px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat div{background:var(--card);border-radius:8px;padding:22px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.feat h3{margin:0 0 6px;font-size:19px}
+.feat p{margin:0;color:var(--mute);font-size:16px}
+.gal{background:var(--deep);color:#fff}
+.gal .lead{color:#a9bdd2}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid figure{margin:0;border-radius:6px;overflow:hidden;background:#000;position:relative;cursor:zoom-in}
+.grid figure.big{grid-column:span 2;grid-row:span 2}
+.grid figcaption{position:absolute;left:0;bottom:0;padding:6px 12px;font-weight:800;font-size:14px;background:rgba(8,47,87,.8)}
+.grid img{height:100%;object-fit:cover;transition:transform .3s}
+.grid figure:hover img{transform:scale(1.04)}
+.get{background:var(--grass);color:#10260a;text-align:center}
+.get .btns{justify-content:center}
+.get .btn{background:#10260a;color:#fff}.get .btn.alt{background:#fff;color:#10260a}
+.get #s2{color:#10260a}
+.note{font-size:15px;max-width:40em;margin:18px auto 0}
+footer{background:var(--deep);color:#a9bdd2;font-size:14px;padding:22px 0}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:9;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:min(1280px,100%);max-height:90vh;width:auto;border-radius:6px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{margin-left:12px}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid figure.big{grid-column:auto;grid-row:auto}}
+@media(prefers-reduced-motion:reduce){.grid img{transition:none}}
+</style></head>
+<body>
+<nav><div class="wrap"><div class="logo"><i></i>DBCraft</div><div><a href="#pictures">Pictures</a><a href="#download">Download</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <h1>DBCraft</h1>
+  <p>A blocky world that never ends. Dig, build, fish and trade, sail a canoe past rolling waves, and get home before the night creatures come out.</p>
+  <div class="btns">
+   <a class="btn" href="https://github.com/cemyalcim04/dbcraft/releases/latest/download/DBCraft-mac.zip">Download for Mac<small>Apple Silicon, 5.2 MB</small></a>
+   <a class="btn alt" href="https://github.com/cemyalcim04/dbcraft/releases/latest/download/DBCraft-windows.zip">Download for Windows<small>64-bit, 3.6 MB</small></a>
+  </div>
+    <div class="facts"><span><b>Version</b> 6.5</span><span><b>Size</b> about 13 MB installed</span><span><b>Modes</b> Survival and Creative</span></div>
+ </div>
+ <div class="shot"><img src="img/hero.jpg" alt="A wave rolling toward a sandy shore under a blue sky, with autumn trees on the hills"></div>
+</div></header>
+
+<section><div class="wrap">
+ <h2>What you can do</h2>
+ <p class="lead">Every texture is drawn by the game itself and every creature is its own design. It runs smoothly on a MacBook and on Windows PCs.</p>
+ <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="gal" id="pictures"><div class="wrap">
+ <h2>Pictures</h2>
+ <p class="lead">Straight from the game. Click one to see it bigger.</p>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="get" id="download"><div class="wrap">
+ <h2>Play it now</h2>
+ <p class="lead" style="margin:0 auto 26px;color:#1d4211">Free, small and ready in a minute.</p>
+ <div class="btns">
+  <a class="btn" href="https://github.com/cemyalcim04/dbcraft/releases/latest/download/DBCraft-mac.zip">Download for Mac<small>5.2 MB zip</small></a>
+  <a class="btn alt" href="https://github.com/cemyalcim04/dbcraft/releases/latest/download/DBCraft-windows.zip">Download for Windows<small>3.6 MB zip</small></a>
+ </div>
+  <p class="note"><b>Mac:</b> unzip, then right-click DBCraft.app and choose Open the first time. <b>Windows:</b> unzip and run DBCraft.exe; if a blue SmartScreen box shows, choose More info, then Run anyway.</p>
+</div></section>
+
+<footer><div class="wrap">DBCraft 6.5</div></footer>
+<div id="lb"><img alt=""></div>
+
+<script>
+{
+const feats=[
+ ['Endless lands','Meadows, cherry and birch woods, jungles, swamps, savannas, deserts, tundra, snowy peaks and deep seas with waves that roll to the shore.'],
+ ['Villages that live','Folk with jobs walk to work, run shops and trade for coins. Smithies, bakeries, inns and cottages each look their part.'],
+ ['Survive the night','Craft tools and armour, farm and cook, light torches. Rootstalkers hunt the forest after dark, and something watches from the trees.'],
+ ['Explore and fish','Draw your own map, follow treasure charts to buried chests, find shipwrecks and hot springs, and reel in 11 kinds of fish.'],
+ ['Sail and ride','Paddle a canoe across the sea, ride horses, and tame a wolf or fox that follows you home.'],
+ ['Build anything','Over 200 blocks with doors, stairs, shutters and lamps. Creative mode has every item, plus a command bar for quick tricks.']
+];
+const pics=[['village','A village from above',1],['cherry','Cherry grove'],['market','Market on the beach'],['night','Torchlight at night'],['canoe','Out in the canoe'],['peaks','Snowy peaks']];
+const $=i=>document.getElementById(i);
+$('feat').innerHTML=feats.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('grid').innerHTML=pics.map(([f,c,b])=>`<figure class="${b?'big':''}" data-f="${f}"><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const lb=$('lb');
+$('grid').onclick=e=>{const f=e.target.closest('figure');if(!f)return;lb.firstChild.src='img/'+f.dataset.f+'.jpg';lb.firstChild.alt=f.querySelector('img').alt;lb.classList.add('on')};
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
+</script>
+</body></html>
